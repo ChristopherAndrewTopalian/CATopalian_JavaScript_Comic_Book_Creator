@@ -1,25 +1,92 @@
 // setMenuOptionsValues.js
 
-// setMenuOptionsValues.js
-
 function setMenuOptionsValues(whichArray, x)
 {
     let item = whichArray[x];
 
-    let theLayer = item.theLayer ?? 5;
-    let sizeX = item.sizeX ?? 150;
-    let rotationAmount = (item.rotationAmount ?? '0deg').toString().replace('deg', '');
-    let posX = item.posX ?? 0;
-    let posY = item.posY ?? 20;
-    let theOpacity = item.theOpacity ?? 1;
-    let theContrast = item.theContrast ?? 1;
-    let theBrightness = item.theBrightness ?? 1;
-    let theHue = item.theHue ?? 0;
-    let theSaturation = item.theSaturation ?? 1;
-    let theGrayscale = item.theGrayscale ?? 0;
-    let theInvert = item.theInvert ?? 0;
-    let theBlur = item.theBlur ?? 0;
-    let theSepia = item.theSepia ?? 0;
+    let theLayer = 5;
+    if (item.theLayer !== undefined)
+    {
+        theLayer = item.theLayer;
+    }
+
+    let sizeX = 150;
+    if (item.sizeX !== undefined)
+    {
+        sizeX = item.sizeX;
+    }
+
+    let rotationAmount = '0';
+    if (item.rotationAmount !== undefined)
+    {
+        rotationAmount = item.rotationAmount.toString().replace('deg', '');
+    }
+
+    let posX = 0;
+    if (item.posX !== undefined)
+    {
+        posX = item.posX;
+    }
+
+    let posY = 20;
+    if (item.posY !== undefined)
+    {
+        posY = item.posY;
+    }
+
+    let theOpacity = 1;
+    if (item.theOpacity !== undefined)
+    {
+        theOpacity = item.theOpacity;
+    }
+
+    let theContrast = 1;
+    if (item.theContrast !== undefined)
+    {
+        theContrast = item.theContrast;
+    }
+
+    let theBrightness = 1;
+    if (item.theBrightness !== undefined)
+    {
+        theBrightness = item.theBrightness;
+    }
+
+    let theHue = 0;
+    if (item.theHue !== undefined)
+    {
+        theHue = item.theHue;
+    }
+
+    let theSaturation = 1;
+    if (item.theSaturation !== undefined)
+    {
+        theSaturation = item.theSaturation;
+    }
+
+    let theGrayscale = 0;
+    if (item.theGrayscale !== undefined)
+    {
+        theGrayscale = item.theGrayscale;
+    }
+
+    let theInvert = 0;
+    if (item.theInvert !== undefined)
+    {
+        theInvert = item.theInvert;
+    }
+
+    let theBlur = 0;
+    if (item.theBlur !== undefined)
+    {
+        theBlur = item.theBlur;
+    }
+
+    let theSepia = 0;
+    if (item.theSepia !== undefined)
+    {
+        theSepia = item.theSepia;
+    }
 
     //-//
 
