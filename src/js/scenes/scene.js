@@ -31,7 +31,9 @@ function scene(whichArray)
 
         // Common defaults for all scene elements
         let itemId = item.theId || item.name || ('sceneItem_' + x);
+
         let posX = (item.theX !== undefined) ? item.theX : 0;
+
         let posY = (item.theY !== undefined) ? item.theY : 0;
         
         /*
@@ -39,6 +41,7 @@ function scene(whichArray)
         */
 
         let defaultLayer = (item.category === 'background') ? 1 : 5;
+        
         let layer = (item.theLayer !== undefined) ? item.theLayer : ((item.theZindex !== undefined) ? item.theZindex : defaultLayer);
 
         if (item.theIdToMove)
