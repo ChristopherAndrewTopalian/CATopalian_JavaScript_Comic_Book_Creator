@@ -29,20 +29,47 @@ function scene(whichArray)
             type = item.theUrl.split('.').pop().toLowerCase();
         }
 
-        // Common defaults for all scene elements
-        let itemId = item.theId || item.name || ('sceneItem_' + x);
+        // Default ID
+        let itemId = 'sceneItem_' + x;
+        if (item.theId)
+        {
+            itemId = item.theId;
+        }
+        else if (item.name)
+        {
+            itemId = item.name;
+        }
 
-        let posX = (item.theX !== undefined) ? item.theX : 0;
+        // Default X position
+        let posX = 0;
+        if (item.theX !== undefined)
+        {
+            posX = item.theX;
+        }
 
-        let posY = (item.theY !== undefined) ? item.theY : 0;
-        
-        /*
-        let layer = (item.theLayer !== undefined) ? item.theLayer : ((item.theZindex !== undefined) ? item.theZindex : 5);
-        */
+        // Default Y position
+        let posY = 0;
+        if (item.theY !== undefined)
+        {
+            posY = item.theY;
+        }
 
-        let defaultLayer = (item.category === 'background') ? 1 : 5;
-        
-        let layer = (item.theLayer !== undefined) ? item.theLayer : ((item.theZindex !== undefined) ? item.theZindex : defaultLayer);
+        // Default Layer (backgrounds go on layer 1, everything else on layer 5)
+        let layer = 5;
+        if (item.category === 'background')
+        {
+            layer = 1;
+        }
+
+        // Override layer if the item specifies one
+        if (item.theLayer !== undefined)
+        {
+            layer = item.theLayer;
+        }
+        else if (item.theZindex !== undefined)
+        {
+            layer = item.theZindex;
+        }
 
         if (item.theIdToMove)
         {
@@ -55,15 +82,57 @@ function scene(whichArray)
         {
             let theImage = ce('img');
             theImage.id = itemId;
-            theImage.src = item.texture || '';
-            theImage.className = item.className || 'propStyle';
+
+            if (item.texture)
+            {
+                theImage.src = item.texture;
+            }
+            else
+            {
+                theImage.src = '';
+            }
+
+            if (item.className)
+            {
+                theImage.className = item.className;
+            }
+            else
+            {
+                theImage.className = 'propStyle';
+            }
+
             theImage.style.position = 'absolute';
             theImage.style.left = posX + 'px';
             theImage.style.top = posY + 'px';
-            theImage.style.width = (item.sizeX || 150) + 'px';
+
+            if (item.sizeX !== undefined)
+            {
+                theImage.style.width = item.sizeX + 'px';
+            }
+            else
+            {
+                theImage.style.width = '150px';
+            }
+
             theImage.style.zIndex = layer;
-            theImage.style.opacity = (item.theOpacity !== undefined) ? item.theOpacity : 1;
-            theImage.style.rotate = item.rotationAmount || '0deg';
+
+            if (item.theOpacity !== undefined)
+            {
+                theImage.style.opacity = item.theOpacity;
+            }
+            else
+            {
+                theImage.style.opacity = 1;
+            }
+
+            if (item.rotationAmount)
+            {
+                theImage.style.rotate = item.rotationAmount;
+            }
+            else
+            {
+                theImage.style.rotate = '0deg';
+            }
 
             if (item.sizeY)
             {
@@ -76,8 +145,18 @@ function scene(whichArray)
             }
 
             // Combine flips cleanly so horizontal + vertical don't overwrite each other
-            let scaleX = item.flipHorizontal ? -1 : 1;
-            let scaleY = item.flipVertical ? -1 : 1;
+            let scaleX = 1;
+            if (item.flipHorizontal === true)
+            {
+                scaleX = -1;
+            }
+
+            let scaleY = 1;
+            if (item.flipVertical === true)
+            {
+                scaleY = -1;
+            }
+
             if (scaleX !== 1 || scaleY !== 1)
             {
                 theImage.style.transform = 'scaleX(' + scaleX + ') scaleY(' + scaleY + ')';
@@ -128,12 +207,30 @@ function scene(whichArray)
         {
             let videoElement = ce('video');
             videoElement.id = itemId;
-            videoElement.className = item.className || 'propStyle';
+
+            if (item.className)
+            {
+                videoElement.className = item.className;
+            }
+            else
+            {
+                videoElement.className = 'propStyle';
+            }
+
             videoElement.style.position = 'absolute';
             videoElement.style.left = posX + 'px';
             videoElement.style.top = posY + 'px';
             videoElement.style.zIndex = layer;
-            videoElement.style.width = (item.sizeX || 300) + 'px';
+
+            if (item.sizeX !== undefined)
+            {
+                videoElement.style.width = item.sizeX + 'px';
+            }
+            else
+            {
+                videoElement.style.width = '300px';
+            }
+
             videoElement.style.height = 'auto';
             videoElement.style.objectFit = 'cover';
             videoElement.loop = true;
@@ -141,7 +238,14 @@ function scene(whichArray)
             ba(videoElement);
 
             let videoSource = ce('source');
-            videoSource.src = item.theUrl || item.texture;
+            if (item.theUrl)
+            {
+                videoSource.src = item.theUrl;
+            }
+            else
+            {
+                videoSource.src = item.texture;
+            }
             videoSource.type = 'video/mp4';
             videoElement.append(videoSource);
 
