@@ -1,6 +1,23 @@
 // scene_desert_001_actions.js
 
+// give the timers handles so we can
+// remove the timers when scene is changed
+
+/*
+scene_desert_001_actions() starts three setInterval(..., 20) loops (china_j-20, f16_fighting_falcon, mq-1c_warrior) without storing their timer IDs. As soon as you switch to another scene and eraseAll() removes those images, those three timers keep firing 50 times a second forever and throw Cannot read properties of null errors.
+*/
+
 function scene_desert_001_actions()
+{
+    startAnimation('china_j-20', 'flyLeft', 2);
+    startAnimation('f16_fighting_falcon', 'flyLeft', 2);
+    startAnimation('mq-1c_warrior', 'flyLeft', 1);
+}
+
+
+
+
+function scene_desert_001_actions2()
 {
     if (ge('ayan'))
     {

@@ -49,7 +49,7 @@ function menuOptions(whichId)
     //-//
 
     let thePanel = ce("div");
-    thePanel.id = menuId;
+    thePanel.id = 'menuOptionsPanelId';
     thePanel.style.height = '250px';
     thePanel.className = 'panel';
     mainDiv.append(thePanel);
@@ -203,7 +203,7 @@ function menuOptions(whichId)
         ge(whichId).style.left = posXInput.value + 'px';
 
         // update posXSlider
-        ge('posXSlider').value = posXInput.value + 'px';
+        ge('posXSlider').value = posXInput.value;
     };
     thePanel.append(posXInput);
 
@@ -270,7 +270,7 @@ function menuOptions(whichId)
     posYSlider.max = 500;
     posYSlider.onmouseover = function()
     {
-        inputSound();
+        hoverSound();
     };
     posYSlider.oninput = function()
     {
@@ -307,8 +307,6 @@ function menuOptions(whichId)
     rotationInput.oninput = function()
     {
         inputSound();
-
-        ge(whichId).style.zIndex = zIndexInput.value;
 
         // rotate element
         ge(whichId).style.rotate = rotationInput.value + "deg";
@@ -949,7 +947,6 @@ function menuOptions(whichId)
     let sepiaInput = ce('input');
     sepiaInput.id = 'sepiaInput';
     sepiaInput.type = 'number';
-    sepiaInput.id = 'sepiaInput';
     sepiaInput.min = 0;
     sepiaInput.max = 100;
     sepiaInput.step = 0.1;

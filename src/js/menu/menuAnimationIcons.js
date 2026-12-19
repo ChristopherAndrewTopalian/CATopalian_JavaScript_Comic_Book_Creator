@@ -1,5 +1,8 @@
 // menuAnimationIcons.js
 
+let leftRightFlag = null;
+let upDownFlag = null;
+
 function menuAnimationIcons(whichId)
 {
     whichId = "menuDragFlagId";
@@ -58,7 +61,8 @@ function menuAnimationIcons(whichId)
     leftRightButton.textContent = "Left/Right";
     leftRightButton.onclick = function()
     {
-        let leftRightFlag = setInterval(function()
+        clearInterval(leftRightFlag);
+        leftRightFlag = setInterval(function()
         {
             leftAndRightAnim(idToMove);
         }, 2000);
@@ -72,13 +76,28 @@ function menuAnimationIcons(whichId)
     upDownButton.textContent = "Up/Down";
     upDownButton.onclick = function()
     {
-        let upDownFlag = setInterval(function()
+        clearInterval(upDownFlag);
+        upDownFlag = setInterval(function()
         {
             upAndDownAnim(idToMove);
         }, 2000);
     };
     upDownButton.className = "ourButton";
     mainDiv.append(upDownButton);
+
+    //-//
+
+    let stopButton = ce("button");
+    stopButton.textContent = "Stop";
+    stopButton.onclick = function()
+    {
+        clearInterval(leftRightFlag);
+        clearInterval(upDownFlag);
+        leftRightFlag = null;
+        upDownFlag = null;
+    };
+    stopButton.className = "ourButton";
+    mainDiv.append(stopButton);
 
     //-//
 

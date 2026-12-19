@@ -4,6 +4,26 @@ function sortByNameAndCategory(whichArray, whichDirection)
 {
     whichArray.sort(function(a, b)
     {
+        let nameA = a.name || '';
+        let nameB = b.name || '';
+        let catA = a.category || '';
+        let catB = b.category || '';
+
+        if (whichDirection === 'up')
+        {
+            return nameA.localeCompare(nameB) || catA.localeCompare(catB);
+        }
+        else if (whichDirection === 'down')
+        {
+            return nameB.localeCompare(nameA) || catB.localeCompare(catA);
+        }
+    });
+}
+
+function sortByNameAndCategory2(whichArray, whichDirection)
+{
+    whichArray.sort(function(a, b)
+    {
         // ascending
         if (whichDirection === "up")
         {

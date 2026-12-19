@@ -2,6 +2,8 @@
 
 function whenLoaded()
 {
+    runAnimations();
+
     // camera setting
     cameraFlag = 'stay';
 

@@ -1,6 +1,5 @@
 // moveObject.js
 
-// move object
 function moveObject(whichId)
 {
     let theObject = ge(whichId);
@@ -10,8 +9,8 @@ function moveObject(whichId)
     let x = names[0] - 70;
     let y = names[1] - 200 ;
 
-    theObject.style.left = x;
-    theObject.style.top = y;
+    theObject.style.left = x + 'px';
+    theObject.style.top = y + 'px';
 
     ourPlayer.x = x;
     ourPlayer.y = y;

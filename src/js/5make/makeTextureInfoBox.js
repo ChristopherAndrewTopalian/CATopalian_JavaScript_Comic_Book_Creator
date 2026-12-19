@@ -4,14 +4,10 @@ function makeTextureInfoBox()
 {
     let sectionId = 'textureInfo';
 
-    //-//
-
     if (ge(sectionId))
     {
         ge(sectionId).remove();
     }
-
-    //-//
 
     let mainDiv = ce('div');
     mainDiv.id = sectionId;
@@ -23,14 +19,14 @@ function makeTextureInfoBox()
 
     //-//
 
-    let summaryContainer = ce('summary');
-    mainDiv.append(summaryContainer);
+    let detailsContainer = ce('details');
+    mainDiv.append(detailsContainer);
 
     //-//
 
-    let detailsContainer = ce('details');
-    detailsContainer.textContent = 'Texture Info';
-    summaryContainer.append(detailsContainer);
+    let summaryContainer = ce('summary');
+    summaryContainer.textContent = 'Texture Info';
+    detailsContainer.append(summaryContainer);
 
     //-//
 
@@ -42,7 +38,6 @@ function makeTextureInfoBox()
     textureInfo.style.color = "rgb(255, 255, 255)";
     textureInfo.title = 'makeTextureInfoBox()';
     textureInfo.className = "quickOptionsButtons";
-
     detailsContainer.append(textureInfo);
 }
 

@@ -1,5 +1,9 @@
 // menuDropDownScenes.js
 
+/*
+menuDropDownScenes.js & menuDropDownMenu.js: theOption.onclick does not fire reliably on <option> tags in modern Chromium browsers — moving the handler to theSelect.onchange fixes it across all browsers.
+*/
+
 function menuDropDownScenes(whichArray, whichId, menuName, whichSound, theX, theY)
 {
     let theSelect = ce("select");

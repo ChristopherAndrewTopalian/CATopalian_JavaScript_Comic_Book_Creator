@@ -61,11 +61,11 @@ function menuZoom()
     let theButtonZoomIn = ce("button");
     theButtonZoomIn.onclick = function()
     {
+        playSound("sfx_warp_001", 1.0);
         // zoom in - each click zooms in
         zoom(zoomLevel);
         zoomLevel += 0.10;
     }
-    playSound("sfx_warp_001", 1.0);
     theButtonZoomIn.textContent = "+";
     theButtonZoomIn.className = "ourButton";
     subDiv.append(theButtonZoomIn);
@@ -75,12 +75,11 @@ function menuZoom()
     let theButtonZoomOut = ce("button");
     theButtonZoomOut.onclick = function()
     {
+        playSound("sfx_warp_001", 1.0);
         // zoom in - each click zooms in
         zoom(zoomLevel);
         zoomLevel -= 0.10;
     }
-
-    playSound("sfx_warp_001", 1.0);
 
     theButtonZoomOut.textContent = "-";
     theButtonZoomOut.className = "ourButton";
@@ -91,10 +90,9 @@ function menuZoom()
     let theButton = ce("button");
     theButton.onclick = function()
     {
+        // playSound("sfx_warp_001", 1.0);
         zoom(1.35);
     }
-
-    // playSound("sfx_warp_001", 1.0);
 
     theButton.textContent = "1.0";
     theButton.className = "ourButton";
@@ -105,11 +103,9 @@ function menuZoom()
     let theButton1 = ce("button");
     theButton1.onclick = function()
     {
+        playSound("sfx_warp_001", 1.0);
         zoom(1.5);
     };
-
-    playSound("sfx_warp_001", 1.0);
-
     theButton1.textContent = "1.5";
     theButton1.className = "ourButton";
     subDiv.append(theButton1);
@@ -119,11 +115,9 @@ function menuZoom()
     let theButton2 = ce("button");
     theButton2.onclick = function()
     {
+        playSound("sfx_warp_001", 1.0);
         zoom(2.0);
     };
-
-    playSound("sfx_warp_001", 1.0);
-
     theButton2.textContent = "2.0";
     theButton2.className = "ourButton";
     subDiv.append(theButton2);
@@ -133,11 +127,9 @@ function menuZoom()
     let theButton3 = ce("button");
     theButton3.onclick = function()
     {
+        playSound("sfx_warp_001", 1.0);
         zoom(2.5);
     };
-
-    playSound("sfx_warp_001", 1.0);
-
     theButton3.textContent = "2.5";
     theButton3.className = "ourButton";
     subDiv.append(theButton3);
@@ -147,11 +139,9 @@ function menuZoom()
     let theButton4 = ce("button");
     theButton4.onclick = function()
     {
+        playSound("sfx_warp_001", 1.0);
         zoom(3.0);
     };
-
-    playSound("sfx_warp_001", 1.0);
-
     theButton4.textContent = "3.0";
     theButton4.className = "ourButton";
     subDiv.append(theButton4);
@@ -161,11 +151,9 @@ function menuZoom()
     let theButton5 = ce("button");
     theButton5.onclick = function()
     {
+        playSound("sfx_warp_001", 1.0);
         zoom(3.5);
     };
-
-    playSound("sfx_warp_001", 1.0);
-
     theButton5.textContent = "3.5";
     theButton5.className = "ourButton";
     subDiv.append(theButton5);
@@ -175,11 +163,9 @@ function menuZoom()
     let theButton6 = ce("button");
     theButton6.onclick = function()
     {
+        playSound("sfx_warp_001", 1.0);
         zoom(4.0);
     }
-
-    playSound("sfx_warp_001", 1.0);
-
     theButton6.textContent = "4.0";
     theButton6.className = "ourButton";
     subDiv.append(theButton6);
@@ -189,11 +175,9 @@ function menuZoom()
     let theButton7 = ce("button");
     theButton7.onclick = function()
     {
+        playSound("sfx_warp_001", 1.0);
         zoom(4.5);
     }
-
-    playSound("sfx_warp_001", 1.0);
-
     theButton7.textContent = "4.5";
     theButton7.className = "ourButton";
     subDiv.append(theButton7);
@@ -203,11 +187,9 @@ function menuZoom()
     let theButton8 = ce("button");
     theButton8.onclick = function()
     {
+        playSound("sfx_warp_001", 1.0);
         zoom(5.0);
     };
-
-    playSound("sfx_warp_001", 1.0);
-
     theButton8.textContent = "5.0";
     theButton8.className = "ourButton";
     subDiv.append(theButton8);
@@ -217,11 +199,9 @@ function menuZoom()
     let theButton9 = ce("button");
     theButton9.onclick = function()
     {
+        playSound("sfx_warp_001", 1.0);
         zoom(5.5);
     };
-
-    playSound("sfx_warp_001", 1.0);
-
     theButton9.textContent = "5.5";
     theButton9.className = "ourButton";
     subDiv.append(theButton9);
@@ -231,11 +211,9 @@ function menuZoom()
     let theButton10 = ce("button");
     theButton10.onclick = function()
     {
+        playSound("sfx_warp_001", 1.0);
         zoom(6.0);
     };
-
-    playSound("sfx_warp_001", 1.0);
-
     theButton10.textContent = "6.0";
     theButton10.className = "ourButton";
     subDiv.append(theButton10);

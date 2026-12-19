@@ -1,23 +1,44 @@
 // setMenuOptionsValues.js
 
+// setMenuOptionsValues.js
+
 function setMenuOptionsValues(whichArray, x)
 {
+    let item = whichArray[x];
+
+    let theLayer = item.theLayer ?? 5;
+    let sizeX = item.sizeX ?? 150;
+    let rotationAmount = (item.rotationAmount ?? '0deg').toString().replace('deg', '');
+    let posX = item.posX ?? 0;
+    let posY = item.posY ?? 20;
+    let theOpacity = item.theOpacity ?? 1;
+    let theContrast = item.theContrast ?? 1;
+    let theBrightness = item.theBrightness ?? 1;
+    let theHue = item.theHue ?? 0;
+    let theSaturation = item.theSaturation ?? 1;
+    let theGrayscale = item.theGrayscale ?? 0;
+    let theInvert = item.theInvert ?? 0;
+    let theBlur = item.theBlur ?? 0;
+    let theSepia = item.theSepia ?? 0;
+
+    //-//
+
     // zIndex
     if (ge('zIndexInput'))
     {
-        ge('zIndexInput').value = whichArray[x].theLayer;
+        ge('zIndexInput').value = theLayer;
     }
 
     // size
     if (ge('sizeInput'))
     {
-        ge("sizeInput").value = whichArray[x].sizeX;
+        ge('sizeInput').value = sizeX;
     }
 
     // sizeSlider
     if (ge('sizeSlider'))
     {
-        ge("sizeSlider").value = whichArray[x].sizeX;
+        ge('sizeSlider').value = sizeX;
     }
 
     //-//
@@ -25,159 +46,161 @@ function setMenuOptionsValues(whichArray, x)
     // rotationInput
     if (ge('rotationInput'))
     {
-        ge("rotationInput").value = whichArray[x].rotationAmount.replace("deg", "");
+        ge('rotationInput').value = rotationAmount;
     }
 
-    // rotateSlider
-    if (ge('rotateSlider'))
+    // rotationSlider
+    if (ge('rotationSlider'))
     {
-        ge("rotateSlider").value = whichArray[x].rotationAmount.replace("deg", "");
+        ge('rotationSlider').value = rotationAmount;
     }
 
     //-//
 
     if (ge('posXInput'))
     {
-        ge("posXInput").value = whichArray[x].posX;
+        ge('posXInput').value = posX;
     }
 
     if (ge('posXSlider'))
     {
-        ge("posXSlider").value = whichArray[x].posX;
+        ge('posXSlider').value = posX;
     }
 
     //-//
 
     if (ge('posYInput'))
     {
-        ge("posYInput").value = whichArray[x].posY;
+        ge('posYInput').value = posY;
     }
 
     if (ge('posYSlider'))
     {
-        ge("posYSlider").value = whichArray[x].posY;
-    }
-
-    if (ge('opacityInput'))
-    {
-        ge('opacityInput').value = whichArray[x].theOpacity;
-    }
-
-    if (ge('opacitySlider'))
-    {
-        ge('opacitySlider').value = whichArray[x].theOpacity;
+        ge('posYSlider').value = posY;
     }
 
     //-//
 
-    // contrast textarea value
+    if (ge('opacityInput'))
+    {
+        ge('opacityInput').value = theOpacity;
+    }
+
+    if (ge('opacitySlider'))
+    {
+        ge('opacitySlider').value = theOpacity;
+    }
+
+    //-//
+
+    // contrast input value
     if (ge('contrastInput'))
     {
-        ge("contrastInput").value = whichArray[x].theContrast;
+        ge('contrastInput').value = theContrast;
     }
 
     // contrast slider value
     if (ge('contrastSlider'))
     {
-        ge("contrastSlider").value = whichArray[x].theContrast;
+        ge('contrastSlider').value = theContrast;
     }
 
     //-//
 
-    // brightness textarea value
+    // brightness input value
     if (ge('brightnessInput'))
     {
-        ge("brightnessInput").value = whichArray[x].theBrightness;
+        ge('brightnessInput').value = theBrightness;
     }
 
     // brightness slider value
     if (ge('brightnessSlider'))
     {
-        ge("brightnessSlider").value = whichArray[x].theBrightness;
+        ge('brightnessSlider').value = theBrightness;
     }
 
     //-//
 
-    // hue textarea value
-    if (ge('hueSetInput'))
+    // hue input value
+    if (ge('hueInput'))
     {
-        ge("hueSetInput").value = whichArray[x].theHue;
+        ge('hueInput').value = theHue;
     }
 
     // hue slider value
-    if (ge('hueSetSlider'))
+    if (ge('hueSlider'))
     {
-        ge("hueSetSlider").value = whichArray[x].theHue;
+        ge('hueSlider').value = theHue;
     }
 
     //-//
 
-    // saturate textarea value
-    if (ge('saturateInput'))
+    // saturation input value
+    if (ge('saturationInput'))
     {
-        ge("saturateInput").value = whichArray[x].theSaturation;
+        ge('saturationInput').value = theSaturation;
     }
 
-    // saturate slider value
-    if (ge('saturateSlider'))
+    // saturation slider value
+    if (ge('saturationSlider'))
     {
-        ge("saturateSlider").value = whichArray[x].theSaturation;
+        ge('saturationSlider').value = theSaturation;
     }
 
     //-//
 
-    // grayscale textarea value
+    // grayscale input value
     if (ge('grayScaleInput'))
     {
-        ge("grayScaleInput").value = whichArray[x].theGrayscale;
+        ge('grayScaleInput').value = theGrayscale;
     }
 
     // grayscale slider value
     if (ge('grayScaleSlider'))
     {
-        ge("grayScaleSlider").value = whichArray[x].theGrayscale;
+        ge('grayScaleSlider').value = theGrayscale;
     }
 
     //-//
 
-    // invert textarea value
+    // invert input value
     if (ge('invertInput'))
     {
-        ge("invertInput").value = whichArray[x].theInvert;
+        ge('invertInput').value = theInvert;
     }
 
     // invert slider value
     if (ge('invertSlider'))
     {
-        ge("invertSlider").value = whichArray[x].theInvert;
+        ge('invertSlider').value = theInvert;
     }
 
     //-//
 
-    // blur textarea value
+    // blur input value
     if (ge('blurInput'))
     {
-        ge("blurInput").value = whichArray[x].theBlur;
+        ge('blurInput').value = theBlur;
     }
 
     // blur slider value
     if (ge('blurSlider'))
     {
-        ge("blurSlider").value = whichArray[x].theBlur;
+        ge('blurSlider').value = theBlur;
     }
 
     //-//
 
-    // sepia textarea value
+    // sepia input value
     if (ge('sepiaInput'))
     {
-        ge("sepiaInput").value = whichArray[x].theSepia;
+        ge('sepiaInput').value = theSepia;
     }
 
     // sepia slider value
     if (ge('sepiaSlider'))
     {
-        ge("sepiaSlider").value = whichArray[x].theSepia;
+        ge('sepiaSlider').value = theSepia;
     }
 }
 

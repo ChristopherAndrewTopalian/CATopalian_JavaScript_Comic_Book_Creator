@@ -104,7 +104,7 @@ function menuGifs()
         theImage.style.position = 'absolute';
         theImage.style.left = 300 + 'px';
         theImage.style.top = 0 + 'px';
-        theImage.style.width = bgGifs[fibn(bgGifs, 'Trees Blowing')].theWidth; + 'px';
+        theImage.style.width = bgGifs[fibn(bgGifs, 'Trees Blowing')].theWidth;
         ba(theImage);
 
         makeElementDraggable(theImage);

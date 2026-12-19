@@ -2,274 +2,172 @@
 
 let THE_SCENE;
 
+let sceneMoods = {
+    bright: 'brightness(1.2) contrast(1.2)',
+    dark: 'brightness(0.6) contrast(1.2)',
+    shadow: 'drop-shadow(10px 10px 10px black)',
+    brightShadow: 'brightness(1.2) contrast(1.2) drop-shadow(10px 10px 10px black)',
+    darkShadow: 'brightness(0.6) contrast(1.2) drop-shadow(10px 10px 10px black)'
+};
+
 function scene(whichArray)
 {
     eraseAll();
 
-    //-//
-
     for (let x = 0; x < whichArray.length; x++)
     {
-        // if file type is png, webp, jpg, jpeg, or gif
-        if (whichArray[x].type == "png" || whichArray[x].type == "webp" || whichArray[x].type == "jpg" ||
-        whichArray[x].type == "jpeg" || 
-        whichArray[x].type == "svg" ||
-        whichArray[x].type == "gif")
+        let item = whichArray[x];
+
+        // Allow omitting 'type' by reading the file extension automatically
+        let type = item.type;
+        if (!type && item.texture)
         {
-            // create an image
-            let theImage = ce("img");
+            type = item.texture.split('.').pop().toLowerCase();
+        }
+        else if (!type && item.theUrl)
+        {
+            type = item.theUrl.split('.').pop().toLowerCase();
+        }
 
-            // backgroundSize set to cover
-            theImage.style.backgroundSize = "cover";
+        // Common defaults for all scene elements
+        let itemId = item.theId || item.name || ('sceneItem_' + x);
+        let posX = (item.theX !== undefined) ? item.theX : 0;
+        let posY = (item.theY !== undefined) ? item.theY : 0;
+        
+        /*
+        let layer = (item.theLayer !== undefined) ? item.theLayer : ((item.theZindex !== undefined) ? item.theZindex : 5);
+        */
 
-            // if array has theId
-            if (whichArray[x].theId)
+        let defaultLayer = (item.category === 'background') ? 1 : 5;
+        let layer = (item.theLayer !== undefined) ? item.theLayer : ((item.theZindex !== undefined) ? item.theZindex : defaultLayer);
+
+        if (item.theIdToMove)
+        {
+            idToMove = item.theIdToMove;
+        }
+
+        // IMAGES (png, webp, jpg, jpeg, svg, gif)
+        if (type === 'png' || type === 'webp' || type === 'jpg' ||
+        type === 'jpeg' || type === 'svg' || type === 'gif')
+        {
+            let theImage = ce('img');
+            theImage.id = itemId;
+            theImage.src = item.texture || '';
+            theImage.className = item.className || 'propStyle';
+            theImage.style.position = 'absolute';
+            theImage.style.left = posX + 'px';
+            theImage.style.top = posY + 'px';
+            theImage.style.width = (item.sizeX || 150) + 'px';
+            theImage.style.zIndex = layer;
+            theImage.style.opacity = (item.theOpacity !== undefined) ? item.theOpacity : 1;
+            theImage.style.rotate = item.rotationAmount || '0deg';
+
+            if (item.sizeY)
             {
-                // set the id
-                theImage.id = whichArray[x].theId;
+                theImage.style.height = item.sizeY + 'px';
             }
 
-            // if array has theOpacity
-            if (whichArray[x].theOpacity)
+            if (item.kind)
             {
-                // set the opacity
-                theImage.style.opacity = whichArray[x].theOpacity;
+                theImage.style.objectFit = item.kind;
             }
 
-            // if array has texture
-            if (whichArray[x].texture)
+            // Combine flips cleanly so horizontal + vertical don't overwrite each other
+            let scaleX = item.flipHorizontal ? -1 : 1;
+            let scaleY = item.flipVertical ? -1 : 1;
+            if (scaleX !== 1 || scaleY !== 1)
             {
-                // set texture src
-                theImage.src = whichArray[x].texture;
+                theImage.style.transform = 'scaleX(' + scaleX + ') scaleY(' + scaleY + ')';
             }
 
-            // if array has theIdToMove
-            if (whichArray[x].theIdToMove)
+            // One-line lighting/mood presets or custom filter
+            if (item.filter)
             {
-                // assign idToMove to what is specified in the array at entry 0
-                idToMove = whichArray[0].theIdToMove;
+                theImage.style.filter = item.filter;
+            }
+            else if (item.mood && sceneMoods[item.mood])
+            {
+                theImage.style.filter = sceneMoods[item.mood];
             }
 
-            // if array has className
-            if (whichArray[x].className)
-            {
-                // set className
-                theImage.className = whichArray[x].className;
-            }
-
-            // position style set to absolute
-            theImage.style.position = "absolute";
-
-            //----//
-
-            // if array has theX
-            if (whichArray[x].theX)
-            {
-                // set left position
-                theImage.style.left = whichArray[x].theX + 'px';
-            }
-
-            //----//
-
-            // if array has theY
-            if (whichArray[x].theY)
-            {
-                // set top position
-                theImage.style.top = whichArray[x].theY + 'px';
-            }
-
-            //----//
-
-            // WIDTH
-            // if array has sizeX
-            if (whichArray[x].sizeX)
-            {
-                // set width
-                theImage.style.width = whichArray[x].sizeX + 'px';
-            }
-
-            //----//
-
-            // HEIGHT
-            // if array has sizeY
-            if (whichArray[x].sizeY)
-            {
-                // set height
-                theImage.style.height = whichArray[x].sizeY + 'px';
-            }
-
-            // flipHorizontal
-            // if array has flipHorizontal
-            if (whichArray[x].flipHorizontal)
-            {
-                // if flipHorizontal is true
-                if (whichArray[x].flipHorizontal == true)
-                {
-                    // flip image horizontal
-                    theImage.style.transform = "scaleX(-1)";
-                }
-            }
-
-            // flipVertical
-            // if array has flipVertical
-            if (whichArray[x].flipVertical)
-            {
-                // if flipVertical is true
-                if (whichArray[x].flipVertical == true)
-                {
-                    // flip image vertical
-                    theImage.style.transform = "scaleY(-1)";
-                }
-            }
-
-            //----//
-
-            // If we want to use more than one, we separate them with a space
-
-            // For example:
-            // element.style.webkitTransform = "rotate(-2deg) translateX(100px)";
-
-            // ROTATION
-            // if array has rotationAmount
-            if (whichArray[x].rotationAmount)
-            {
-                // if rotationAmount is not null
-                if (whichArray[x].rotationAmount != null)
-                {
-                    // rotate image
-                    theImage.style.rotate = whichArray[x].rotationAmount;
-                }
-            }
-
-            //----//
-
-            // zIndex
-            // if array has theLayer
-            if (whichArray[x].theLayer)
-            {
-                // set zIndex
-                theImage.style.zIndex = whichArray[x].theLayer;
-            }
-
-            // objectFit
-            // if array has kind
-            if (whichArray[x].kind)
-            {
-                // set the objectFit
-                theImage.style.objectFit = whichArray[x].kind;
-            }
-
-            // when object is right clicked
-            // open menu options on right click
             theImage.oncontextmenu = function()
             {
                 clickSound();
+                idToMove = theImage.id;
+                menuOptions(theImage.id);
 
-                // opens menu panel
-                menuOptions(whichArray[x].theId);
+                let rot = parseFloat(theImage.style.rotate) || 0;
+                let width = parseFloat(theImage.style.width) || theImage.offsetWidth;
+                let left = parseFloat(theImage.style.left) || 0;
+                let top = parseFloat(theImage.style.top) || 0;
+                let z = parseFloat(theImage.style.zIndex) || 0;
+                let op = window.getComputedStyle(theImage).getPropertyValue('opacity');
 
-                // if array has theId
-                if (whichArray[x].theId)
-                {
-                    // set idToMove to theId
-                    idToMove = whichArray[x].theId;
-                }
-
-                // menuAnimationsJustArray('animationsAll');
-
-                // menuAnimationsArrayOfObjectsHere(animationsArrayOfObjects, "animation");
-
-                // updateFilters(whichArray);
-
-                // update rotationInput value
-                ge('rotationInput').value = parseFloat(ge(theImage.id).style.rotate);
-
-                // update sizeInput value
-                ge('sizeInput').value = parseFloat(ge(theImage.id).style.width);
-
-                // update zIndex value
-                ge('zIndexInput').value = parseFloat(ge(theImage.id).style.zIndex);
-
-                ge('posXInput').value = parseFloat(ge(theImage.id).style.left, 10);
-
-                // update posYInput value
-                ge('posYInput').value = parseFloat(ge(theImage.id).style.top, 10);
-
-                ge('opacityInput').value = parseFloat(window.getComputedStyle(ge(theImage.id)).getPropertyValue('opacity'));
-
-                // cl(parseFloat(ge(theImage.id).style.rotate));
+                ge('rotationInput').value = rot;
+                ge('rotationSlider').value = rot;
+                ge('sizeInput').value = width;
+                ge('sizeSlider').value = width;
+                ge('zIndexInput').value = z;
+                ge('posXInput').value = left;
+                ge('posXSlider').value = left;
+                ge('posYInput').value = top;
+                ge('posYSlider').value = top;
+                ge('opacityInput').value = op;
+                ge('opacitySlider').value = op;
             };
 
             ba(theImage);
-
-            //-//
-
-            // make all elements draggable
             makeElementDraggable(theImage);
-
-            //-//
-
-            // apply filters
-            // filtersSet(x, whichArray);
-
-            //-//
-
-            currentScene = whichArray;
         }
 
-        //-//
-
-        // if file type is .mp4
-        if (whichArray[x].type == "mp4")
+        // VIDEOS (mp4)
+        else if (type === 'mp4')
         {
-            let videoElement = ce("video");
-            videoElement.id = whichArray[x].theId;
-            videoElement.className = whichArray[x].className;
-            videoElement.style.position = "absolute";
-            videoElement.style.left = whichArray[x].theX + 'px';
-            videoElement.style.top = whichArray[x].theY + 'px';
-            videoElement.style.zIndex = whichArray[x].theLayer;
-            videoElement.style.width = whichArray[x].sizeX + "px";
-            videoElement.style.height = "auto"; // height according to aspect ratio
-            videoElement.style.objectFit = "cover";
+            let videoElement = ce('video');
+            videoElement.id = itemId;
+            videoElement.className = item.className || 'propStyle';
+            videoElement.style.position = 'absolute';
+            videoElement.style.left = posX + 'px';
+            videoElement.style.top = posY + 'px';
+            videoElement.style.zIndex = layer;
+            videoElement.style.width = (item.sizeX || 300) + 'px';
+            videoElement.style.height = 'auto';
+            videoElement.style.objectFit = 'cover';
             videoElement.loop = true;
             videoElement.muted = true;
-            //videoElement.controls = true;
             ba(videoElement);
 
-            //-//
-
-            let videoSource = ce("source");
-            videoSource.src = whichArray[x].theUrl;
-            videoSource.type = "video/mp4"; 
+            let videoSource = ce('source');
+            videoSource.src = item.theUrl || item.texture;
+            videoSource.type = 'video/mp4';
             videoElement.append(videoSource);
-
-            //-//
 
             videoElement.oncontextmenu = function()
             {
                 hoverSound();
-                menuOptions(whichArray[x].theId);
-                idToMove = whichArray[x].theId;
+                idToMove = videoElement.id;
+                menuOptions(videoElement.id);
             };
-        
+
             makeElementDraggable(videoElement);
         }
 
-        if (whichArray[x].type == 'div')
+        // DIV CONTAINERS
+        else if (type === 'div')
         {
-            let theDiv = ce("div");
-            theDiv.id = whichArray[x].theId;
+            let theDiv = ce('div');
+            theDiv.id = itemId;
+            theDiv.style.position = 'absolute';
+            theDiv.style.left = posX + 'px';
+            theDiv.style.top = posY + 'px';
+            theDiv.style.zIndex = layer;
             ba(theDiv);
 
-            //-//
-
-            // make video draggable
             makeElementDraggable(theDiv);
         }
     }
 
-    // make scene description info box
+    currentScene = whichArray;
     makeDescription(whichArray);
 }
 

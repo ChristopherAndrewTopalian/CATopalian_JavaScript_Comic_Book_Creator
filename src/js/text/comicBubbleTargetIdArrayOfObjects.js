@@ -25,8 +25,8 @@ function comicBubbleTargetIdArrayOfObjects(whichId, whichArray, whichIndex)
     let theBubble = ce("div");
     theBubble.id = "theBubble";
     theBubble.style.position = "absolute";
-    theBubble.style.left = theX;  // offSetX + "px";
-    theBubble.style.top = theY;  // offSetY + "px";
+    theBubble.style.left = theX + "px";  // offSetX 
+    theBubble.style.top = theY + "px";  // offSetY
     theBubble.className = "comicBubble";
     theBubble.onclick = function()
     {

@@ -50,7 +50,7 @@ let scene_tv_room_001 = [
     name: "Beach Scene",
     texture: "src/media/texture/background/hotel/hotel_001.png",
     theUrl: "src/media/video/bg/ocean/beach_waves.mp4",
-    theZindex: 1,
+    theZindex: 0,
     theId: "bgVideo",
     sizeX: 1500,
     theX: -100,

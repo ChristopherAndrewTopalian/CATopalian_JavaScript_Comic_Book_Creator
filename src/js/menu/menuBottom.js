@@ -2,6 +2,11 @@
 
 function bottomMenu()
 {
+    if (ge("bottomMenuId"))
+    {
+        ge("bottomMenuId").remove();
+    }
+
     let mainDiv = ce("div");
     mainDiv.id = "bottomMenuId";
     mainDiv.className = 'interface';
@@ -111,7 +116,7 @@ function bottomMenu()
     headButton.onclick = function()
     {
         clickSound();
-        galleryMaker(galleryHead, 'head');
+        galleryMaker(galleryHeads, 'head');
     };
 
     headButton.onmouseover = function()
