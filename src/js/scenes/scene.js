@@ -276,6 +276,17 @@ function scene(whichArray)
 
     currentScene = whichArray;
     makeDescription(whichArray);
+
+    currentScene = whichArray;
+    makeDescription(whichArray);
+
+    if (typeof checkLedCircuit === 'function')
+    {
+        setTimeout(function()
+        {
+            checkLedCircuit();
+        }, 100);
+    }
 }
 
 //----//
