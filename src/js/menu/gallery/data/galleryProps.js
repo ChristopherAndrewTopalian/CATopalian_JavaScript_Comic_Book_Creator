@@ -81,6 +81,20 @@ let galleryProps = [
         theId: 'stove_001',
         texture: 'src/media/texture/prop/stoves/stove_001.webp',
         sizeX: 200
+    },
+
+    {
+        name: 'stove_002',
+        theId: 'stove_002',
+        texture: 'src/media/texture/prop/stoves/stove_002.webp',
+        sizeX: 200
+    },
+
+    {
+        name: 'electric_heater_001',
+        theId: 'electric_heater_001',
+        texture: 'src/media/texture/prop/electric_heaters/electric_heater_001.webp',
+        sizeX: 200
     }
 ];
 
