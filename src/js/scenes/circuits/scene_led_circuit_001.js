@@ -53,7 +53,7 @@ let scene_led_circuit_001 = [
         theId: 'led_green',
         texture: 'src/media/texture/prop/electronics/led/led_green.svg',
         sizeX: 21,
-        theX: 300,
+        theX: 295,
         theY: 95,
         theLayer: 5
     },
@@ -62,7 +62,7 @@ let scene_led_circuit_001 = [
         theId: 'resistor_100_ohm',
         texture: 'src/media/texture/prop/electronics/resistor/resistor_100_ohm.svg',
         sizeX: 21,
-        theX: 320,
+        theX: 314,
         theY: 145,
         theLayer: 5
     },
@@ -80,8 +80,8 @@ let scene_led_circuit_001 = [
         theId: 'wire_positive_red',
         texture: 'src/media/texture/prop/electronics/wire/lead/wire_positive_red.svg',
         sizeX: 6,
-        theX: 299,
-        theY: 74,
+        theX: 292,
+        theY: 79,
         theLayer: 5
     },
     {
@@ -89,7 +89,7 @@ let scene_led_circuit_001 = [
         theId: 'wire_negative_green',
         texture: 'src/media/texture/prop/electronics/wire/lead/wire_negative_green.svg',
         sizeX: 6,
-        theX: 333,
+        theX: 331,
         theY: 253,
         theLayer: 5
     },
