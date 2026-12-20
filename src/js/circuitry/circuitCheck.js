@@ -153,12 +153,22 @@ function checkLedCircuit()
     if (circuitComplete === true)
     {
         highlightRail(middleRail, 'rgb(255, 220, 80)', 'rgb(255, 200, 0)');
-        led.style.filter = 'brightness(1.8) drop-shadow(0px 0px 12px rgb(0, 255, 0))';
+
+        // Multi-layer glow: hot inner core + neon middle + wide outer bloom
+        led.style.filter =
+            'brightness(2.2) ' +
+            'saturate(2.0) ' +
+            'drop-shadow(0px 0px 3px rgb(220, 255, 220)) ' +
+            'drop-shadow(0px 0px 10px rgb(0, 255, 60)) ' +
+            'drop-shadow(0px 0px 22px rgb(0, 255, 0))';
+
         cl('Circuit ON');
     }
     else
     {
-        led.style.filter = 'brightness(1.0)';
+        // Dimmed unlit state so the jump to ON is unmistakable
+        led.style.filter = 'brightness(0.55) saturate(0.7)';
+
         cl('Circuit OFF');
     }
 }
