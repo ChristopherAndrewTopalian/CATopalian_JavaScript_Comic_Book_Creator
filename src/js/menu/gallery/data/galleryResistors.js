@@ -28,6 +28,20 @@ let galleryResistors = [
         texture: 'src/media/texture/prop/electronics/resistor/resistor_400_ohm.svg',
         sizeX: 21
     },
+
+    {
+        name: '470 Ohm Resistor',
+        theId: '470_ohm_resistor',
+        texture: 'src/media/texture/prop/electronics/resistor/resistor_470_ohm.svg',
+        sizeX: 21
+    },
+
+    {
+        name: '1k Ohm Resistor',
+        theId: '1k_ohm_resistor',
+        texture: 'src/media/texture/prop/electronics/resistor/resistor_1k_ohm.svg',
+        sizeX: 21
+    },
 ];
 
 //----//
