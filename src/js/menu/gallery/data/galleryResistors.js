@@ -21,6 +21,13 @@ let galleryResistors = [
         texture: 'src/media/texture/prop/electronics/resistor/resistor_300_ohm.svg',
         sizeX: 21
     },
+
+    {
+        name: '400 Ohm Resistor',
+        theId: '400_ohm_resistor',
+        texture: 'src/media/texture/prop/electronics/resistor/resistor_400_ohm.svg',
+        sizeX: 21
+    },
 ];
 
 //----//
