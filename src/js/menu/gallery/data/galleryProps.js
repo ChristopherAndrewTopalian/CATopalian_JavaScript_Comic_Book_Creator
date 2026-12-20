@@ -18,6 +18,27 @@ let galleryProps = [
         theId: 'flashlight_001',
         texture: 'src/media/texture/prop/flashlight/flashlight.webp',
         sizeX: 200
+    },
+
+    {
+        name: 'lighter_001',
+        theId: 'lighter_001',
+        texture: 'src/media/texture/prop/lighters/lighter_001.webp',
+        sizeX: 100
+    },
+
+    {
+        name: 'keys_001',
+        theId: 'keys_001',
+        texture: 'src/media/texture/prop/keys/keys_001.webp',
+        sizeX: 100
+    },
+
+    {
+        name: 'paper_towel_roll_001',
+        theId: 'paper_towel_roll_001',
+        texture: 'src/media/texture/prop/paper_towels/paper_towel_roll_001.webp',
+        sizeX: 100
     }
 ];
 
