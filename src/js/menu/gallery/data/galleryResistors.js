@@ -1,0 +1,26 @@
+// galleryResistors.js
+
+let galleryResistors = [
+    {
+        name: '100 Ohm Resistor',
+        theId: '100_ohm_resistor',
+        texture: 'src/media/texture/prop/electronics/resistor/resistor_100_ohm.svg',
+        sizeX: 21
+    },
+
+    {
+        name: '200 Ohm Resistor',
+        theId: '200_ohm_resistor',
+        texture: 'src/media/texture/prop/electronics/resistor/resistor_200_ohm.svg',
+        sizeX: 21
+    },
+];
+
+//----//
+
+// Dedicated to God the Father
+// All Rights Reserved Christopher Andrew Topalian Copyright 2000-2026
+// https://github.com/ChristopherTopalian
+// https://github.com/ChristopherAndrewTopalian
+// https://sites.google.com/view/CollegeOfScripting
+

@@ -1,9 +1,5 @@
 // menuMenus.js
 
-/*
-menuMenus.js passes the string 'animationsArrayOfObjects' instead of the actual array variable to menuAnimationsArrayOfObjectsNICE(...), and animationsArrayOfObjects points timerName at boolean flags (leftAndRightFlag) rather than timer IDs.
-*/
-
 function menuMenus()
 {
     if (ge("menuMenusId"))
@@ -85,6 +81,23 @@ function menuMenus()
         cl("galleryMaker");
     };
     subDiv.append(electronicsBtn);
+
+    //-//
+
+    let resistorsBtn = ce("button");
+    resistorsBtn.textContent = "Resistors";
+    resistorsBtn.className = "ourButton";
+    resistorsBtn.title = "galleryMaker";
+    resistorsBtn.onmouseover = function()
+    {
+        hoverSound();
+    };
+    resistorsBtn.onclick = function()
+    {
+        clickSound();
+        galleryMaker(galleryResistors);
+    };
+    subDiv.append(resistorsBtn);
 
     //-//
 
