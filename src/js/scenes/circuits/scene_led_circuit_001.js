@@ -35,6 +35,8 @@ let scene_led_circuit_001 = [
         theY: 10,
         theLayer: 3
     },
+
+    /*
     {
         name: 'rails',
         theId: 'rails',
@@ -44,6 +46,8 @@ let scene_led_circuit_001 = [
         theY: 75,
         theLayer: 4
     },
+    */
+
     {
         name: 'led_green',
         theId: 'led_green',

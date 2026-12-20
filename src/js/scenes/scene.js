@@ -282,6 +282,11 @@ function scene(whichArray)
 
     if (typeof checkLedCircuit === 'function')
     {
+        if (whichArray[0] && whichArray[0].scene === 'scene_led_circuit_001')
+        {
+            makeBreadboard(10, 280, 75);
+        }
+
         setTimeout(function()
         {
             checkLedCircuit();
