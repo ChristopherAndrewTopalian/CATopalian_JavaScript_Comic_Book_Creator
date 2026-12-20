@@ -14,6 +14,11 @@ function scene(whichArray)
 {
     eraseAll();
 
+    if (ge('breadboard'))
+    {
+        ge('breadboard').remove();
+    }
+
     for (let x = 0; x < whichArray.length; x++)
     {
         let item = whichArray[x];
