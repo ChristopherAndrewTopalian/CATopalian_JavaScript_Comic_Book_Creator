@@ -34,8 +34,10 @@ function whenLoaded()
     window.addEventListener("keyup", theControls, false);
 
     // load scene, with props and characters
-    scene(scene_tv_room_001);
-    scene_tv_room_001_actions();
+    //scene(scene_tv_room_001);
+    //scene_tv_room_001_actions();
+
+    scene(scene_led_circuit_001);
 
     loadSounds(sfx);
 
