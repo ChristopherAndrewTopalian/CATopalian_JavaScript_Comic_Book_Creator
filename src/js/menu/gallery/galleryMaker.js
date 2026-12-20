@@ -1,5 +1,7 @@
 // galleryMaker.js
 
+// galleryMaker.js
+
 let spawnCount = 0;
 
 function galleryMaker(whichArray)
@@ -19,28 +21,34 @@ function galleryMaker(whichArray)
     mainDiv.style.position = 'fixed';
     mainDiv.style.left = '30px';
     mainDiv.style.top = '30px';
-    mainDiv.style.width = '600px';
-    mainDiv.style.height = '300px';
+    mainDiv.style.width = '620px';
+    mainDiv.style.height = '340px';
     mainDiv.style.zIndex = '10000';
+    mainDiv.style.border = '1px solid rgb(80, 80, 80)';
+    mainDiv.style.borderRadius = '6px';
+    mainDiv.style.overflow = 'hidden';
     ba(mainDiv);
 
     let subDiv = ce('div');
     subDiv.style.display = 'grid';
-    subDiv.style.gridTemplateColumns = 'auto auto auto';
-    subDiv.style.width = '700px';
-    subDiv.style.height = '300px';
-    subDiv.style.overflowY = 'scroll';
-    subDiv.style.backgroundColor = 'rgba(30, 30, 30, 0.9)';
+    subDiv.style.gridTemplateColumns = 'repeat(4, 1fr)';
+    subDiv.style.gap = '10px';
+    subDiv.style.padding = '32px 12px 12px 12px';
+    subDiv.style.width = '100%';
+    subDiv.style.height = '100%';
+    subDiv.style.boxSizing = 'border-box';
+    subDiv.style.overflowY = 'auto';
+    subDiv.style.backgroundColor = 'rgba(30, 30, 30, 0.95)';
     mainDiv.append(subDiv);
 
     let theCloseX = ce('button');
     theCloseX.textContent = 'X';
     theCloseX.className = 'ourButton';
     theCloseX.style.position = 'absolute';
-    theCloseX.style.left = '0px';
-    theCloseX.style.top = '-2px';
-    theCloseX.style.width = '25px';
-    theCloseX.style.height = '25px';
+    theCloseX.style.left = '4px';
+    theCloseX.style.top = '4px';
+    theCloseX.style.width = '24px';
+    theCloseX.style.height = '24px';
     theCloseX.onmouseover = function()
     {
         hoverSound();
@@ -54,39 +62,112 @@ function galleryMaker(whichArray)
     for (let x = 0; x < whichArray.length; x++)
     {
         let item = whichArray[x];
-        let itemSize = item.sizeX || 150;
 
+        let itemSize = 150;
+        if (item.sizeX !== undefined)
+        {
+            itemSize = item.sizeX;
+        }
+
+        let itemLabel = '';
+        if (item.name)
+        {
+            itemLabel = item.name;
+        }
+        else if (item.theId)
+        {
+            itemLabel = item.theId;
+        }
+
+        // Uniform sleek tile for each item
+        let tile = ce('div');
+        tile.style.display = 'flex';
+        tile.style.flexDirection = 'column';
+        tile.style.alignItems = 'center';
+        tile.style.justifyContent = 'space-between';
+        tile.style.height = '115px';
+        tile.style.padding = '8px';
+        tile.style.boxSizing = 'border-box';
+        tile.style.backgroundColor = 'rgb(42, 42, 45)';
+        tile.style.border = '1px solid rgb(70, 70, 75)';
+        tile.style.borderRadius = '6px';
+        tile.style.cursor = 'pointer';
+        tile.title = itemLabel + '\n' + item.texture;
+
+        tile.onmouseover = function()
+        {
+            hoverSound();
+            tile.style.borderColor = 'rgb(0, 200, 255)';
+        };
+
+        tile.onmouseout = function()
+        {
+            tile.style.borderColor = 'rgb(70, 70, 75)';
+        };
+
+        // Auto-fitted thumbnail (never blows out the grid)
         let thumb = ce('img');
         thumb.className = 'gridItemStyle';
         thumb.src = item.texture;
-        thumb.style.width = itemSize + 'px';
-        thumb.title = (item.name || item.theId || '') + '\n' + item.texture;
-        thumb.style.cursor = 'pointer';
-        thumb.style.position = 'relative';
-        thumb.style.left = (item.posX || 0) + 'px';
-        thumb.style.top = (item.posY || 20) + 'px';
+        thumb.style.maxWidth = '85px';
+        thumb.style.maxHeight = '70px';
+        thumb.style.objectFit = 'contain';
+        tile.append(thumb);
 
-        thumb.onmouseover = function()
-        {
-            hoverSound();
-        };
+        // Short name label at the bottom of the tile
+        let labelDiv = ce('div');
+        labelDiv.textContent = itemLabel;
+        labelDiv.style.color = 'rgb(220, 220, 220)';
+        labelDiv.style.fontSize = '11px';
+        labelDiv.style.textAlign = 'center';
+        labelDiv.style.width = '100%';
+        labelDiv.style.whiteSpace = 'nowrap';
+        labelDiv.style.overflow = 'hidden';
+        labelDiv.style.textOverflow = 'ellipsis';
+        tile.append(labelDiv);
 
-        thumb.onclick = function()
+        tile.onclick = function()
         {
             clickSound();
 
             spawnCount += 1;
-            let baseId = item.theId || item.name || 'item';
+
+            let baseId = 'item';
+            if (item.theId)
+            {
+                baseId = item.theId;
+            }
+            else if (item.name)
+            {
+                baseId = item.name;
+            }
 
             let spawned = ce('img');
             spawned.id = baseId + '_' + spawnCount;
             spawned.src = item.texture;
-            spawned.className = item.className || 'propStyle';
+
+            if (item.className)
+            {
+                spawned.className = item.className;
+            }
+            else
+            {
+                spawned.className = 'propStyle';
+            }
+
             spawned.style.position = 'absolute';
             spawned.style.left = '300px';
             spawned.style.top = '200px';
             spawned.style.width = itemSize + 'px';
-            spawned.style.zIndex = item.theLayer || 5;
+
+            if (item.theLayer !== undefined)
+            {
+                spawned.style.zIndex = item.theLayer;
+            }
+            else
+            {
+                spawned.style.zIndex = 5;
+            }
 
             if (item.filter)
             {
@@ -113,7 +194,7 @@ function galleryMaker(whichArray)
             };
         };
 
-        subDiv.append(thumb);
+        subDiv.append(tile);
     }
 }
 
