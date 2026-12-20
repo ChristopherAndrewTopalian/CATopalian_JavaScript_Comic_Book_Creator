@@ -39,6 +39,48 @@ let galleryProps = [
         theId: 'paper_towel_roll_001',
         texture: 'src/media/texture/prop/paper_towels/paper_towel_roll_001.webp',
         sizeX: 100
+    },
+
+    {
+        name: 'bowl_001',
+        theId: 'bowl_001',
+        texture: 'src/media/texture/prop/bowls/bowl_001.webp',
+        sizeX: 100
+    },
+
+    {
+        name: 'chair_001',
+        theId: 'chair_001',
+        texture: 'src/media/texture/prop/chairs/chair_001.webp',
+        sizeX: 100
+    },
+
+    {
+        name: 'couch_001',
+        theId: 'couch_001',
+        texture: 'src/media/texture/prop/couches/couch_001.webp',
+        sizeX: 200
+    },
+
+    {
+        name: 'couch_002',
+        theId: 'couch_002',
+        texture: 'src/media/texture/prop/couches/couch_002.webp',
+        sizeX: 200
+    },
+
+    {
+        name: 'recliner_001',
+        theId: 'recliner_001',
+        texture: 'src/media/texture/prop/recliners/recliner_001.webp',
+        sizeX: 200
+    },
+
+    {
+        name: 'stove_001',
+        theId: 'stove_001',
+        texture: 'src/media/texture/prop/stoves/stove_001.webp',
+        sizeX: 200
     }
 ];
 
