@@ -105,20 +105,34 @@ function galleryMaker(whichArray)
             tile.style.borderColor = 'rgb(70, 70, 75)';
         };
 
-        // Auto-fitted thumbnail (never blows out the grid)
-        let thumb = ce('img');
-        thumb.className = 'gridItemStyle';
-        thumb.src = item.texture;
-        thumb.style.maxWidth = '85px';
-        thumb.style.maxHeight = '70px';
-        thumb.style.objectFit = 'contain';
-        tile.append(thumb);
+        // Fixed-height box so tall images can never push or squish the label
+        let imgBox = ce('div');
+        imgBox.style.width = '100%';
+        imgBox.style.height = '74px';
+        imgBox.style.display = 'flex';
+        imgBox.style.alignItems = 'center';
+        imgBox.style.justifyContent = 'center';
+        imgBox.style.overflow = 'hidden';
+        tile.append(imgBox);
 
-        // Short name label at the bottom of the tile
+        // Auto-fitted thumbnail
+        let thumb = ce('img');
+        thumb.src = item.texture;
+        thumb.style.width = 'auto';
+        thumb.style.height = 'auto';
+        thumb.style.maxWidth = '100%';
+        thumb.style.maxHeight = '100%';
+        thumb.style.objectFit = 'contain';
+        imgBox.append(thumb);
+
+        // Short name label at the bottom of the tile (locked height)
         let labelDiv = ce('div');
         labelDiv.textContent = itemLabel;
         labelDiv.style.color = 'rgb(220, 220, 220)';
         labelDiv.style.fontSize = '11px';
+        labelDiv.style.lineHeight = '16px';
+        labelDiv.style.height = '16px';
+        labelDiv.style.flexShrink = '0';
         labelDiv.style.textAlign = 'center';
         labelDiv.style.width = '100%';
         labelDiv.style.whiteSpace = 'nowrap';
