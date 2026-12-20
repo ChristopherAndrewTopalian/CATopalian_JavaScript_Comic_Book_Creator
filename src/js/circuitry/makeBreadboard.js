@@ -39,7 +39,7 @@ function makeBreadboard(numberOfRails, posX, posY)
     mainDiv.style.left = posX + 'px';
     mainDiv.style.top = posY + 'px';
     mainDiv.style.width = totalWidth + 'px';
-    mainDiv.style.height = '185px';
+    mainDiv.style.height = '215px';
     mainDiv.style.zIndex = 4;
     mainDiv.style.backgroundColor = 'rgba(20, 20, 20, 0.25)';
     mainDiv.style.borderRadius = '6px';
@@ -89,7 +89,7 @@ function makeBreadboard(numberOfRails, posX, posY)
         rail.style.left = (padding + ((x - 1) * (railWidth + railGap))) + 'px';
         rail.style.top = '26px';
         rail.style.width = railWidth + 'px';
-        rail.style.height = '133px';
+        rail.style.height = '163px'; // here
         rail.style.backgroundColor = 'rgb(190, 190, 195)';
         rail.style.border = '1px solid rgb(100, 100, 100)';
         rail.style.borderRadius = '4px';
